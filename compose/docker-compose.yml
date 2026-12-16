@@ -141,8 +141,13 @@ services:
     restart: unless-stopped
 
   seerr:
-    image: fallenbagel/jellyseerr:latest
+    # Jellyseerr was archived and merged into Seerr (Feb 2026) — the old
+    # fallenbagel/jellyseerr image is unmaintained. Config migrates
+    # automatically on first start of the new image.
+    image: ghcr.io/seerr-team/seerr:latest
     container_name: seerr
+    # The new image ships without an init process (migration guide).
+    init: true
     environment:
       - TZ=${TZ}
     ports: ["5055:5055"]
