@@ -23,6 +23,12 @@ gluetun_env:
   OPENVPN_USER: "{{ vault_vpn_user }}"
   OPENVPN_PASSWORD: "{{ vault_vpn_password }}"
   UPDATER_PERIOD: "24h"
+  # Proton answers AUTH_FAILED ("credentials might be wrong") when Gluetun
+  # picks a server your plan cannot use. FREE_ONLY limits Gluetun to the
+  # free-tier servers every Proton account can authenticate against
+  # (qdm12/gluetun#2950). Remove it if you ever upgrade to a paid plan and
+  # want the full server pool back.
+  FREE_ONLY: "on"
 
 # --- Storage ---
 # One entry per data disk. 'fstype' is optional and defaults to ext4.
