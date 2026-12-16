@@ -10,7 +10,7 @@ lan_subnet: "10.0.0.0/24"
 
 # --- Services ---
 # Optional services: iptv -> Dispatcharr, management -> Portainer, logs -> Dozzle
-compose_profiles: [management, logs]
+compose_profiles: [management]
 
 # Intel QuickSync for Jellyfin (auto-detected; false on VMs / no Intel iGPU).
 hw_transcoding: true
